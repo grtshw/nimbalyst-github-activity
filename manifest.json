@@ -1,0 +1,41 @@
+{
+  "id": "com.grtshw.github-activity",
+  "name": "GitHub activity",
+  "version": "0.0.1",
+  "description": "What other people have pushed to the open project, and what is ready to pull.",
+  "author": "grtshw",
+  "main": "dist/index.js",
+  "styles": "dist/index.css",
+  "apiVersion": "1.0.0",
+  "contributions": {
+    "panels": [
+      {
+        "id": "activity",
+        "title": "GitHub",
+        "icon": "code",
+        "placement": "fullscreen",
+        "order": 41,
+        "tooltip": "What others have pushed to this project"
+      }
+    ],
+    "backendModules": [
+      {
+        "id": "github-runtime",
+        "entry": "dist/backend.js",
+        "runtime": "utility-process",
+        "permissions": [
+          "ai-sessions",
+          "mcp-server-register"
+        ],
+        "enablement": {
+          "default": "disabled",
+          "promptOn": "firstUse",
+          "purpose": "Check GitHub every few minutes for work other people have pushed, and start a session to pull it in."
+        }
+      }
+    ]
+  },
+  "permissions": {
+    "filesystem": true
+  }
+}
